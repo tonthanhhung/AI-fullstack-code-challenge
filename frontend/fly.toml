@@ -1,0 +1,23 @@
+# Frontend Static Site Fly.io Configuration
+app = "campaign-manager-web"
+primary_region = "sin"  # Singapore region - change to your preferred region
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[env]
+  # API URL will be injected at build time via --build-arg or during deployment
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 256
+

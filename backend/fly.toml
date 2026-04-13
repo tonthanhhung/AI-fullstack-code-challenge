@@ -1,0 +1,28 @@
+# Backend API Fly.io Configuration
+app = "campaign-manager-api"
+primary_region = "sin"  # Singapore region - change to your preferred region
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 3001
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[env]
+  PORT = "3001"
+  NODE_ENV = "production"
+
+# Database connection (will be set via secrets)
+# DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD
+# JWT_SECRET, CORS_ORIGIN
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 512
+
